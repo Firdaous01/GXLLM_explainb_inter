@@ -1,0 +1,12 @@
+{
+  "gnn_model": "gcn",
+  "llm_model": "bert-base-uncased",
+  "dataset": "cora",
+  "explainer": "random",
+  "seed": 0,
+  "gnn_test_acc": 0.793,
+  "fidelity_positive_mean": 0.4,
+  "fidelity_negative_mean": 0.0,
+  "sparsity_mean": 0.05280855358903338,
+  "num_explanations": 5
+}

@@ -1,0 +1,184 @@
+# Model Configurations for GXLLM Benchmark
+
+# ============================================================================
+# GNN Models
+# ============================================================================
+gnn_models:
+  gcn:
+    name: "GCN"
+    full_name: "Graph Convolutional Network"
+    class: "GCN"
+    default_params:
+      hidden_channels: 64
+      num_layers: 2
+      dropout: 0.5
+      normalize: true
+    embedding_dim: 64
+    supports_edge_weights: false
+    
+  gat:
+    name: "GAT"
+    full_name: "Graph Attention Network"
+    class: "GAT"
+    default_params:
+      hidden_channels: 64
+      num_layers: 2
+      heads: 8
+      dropout: 0.6
+      attention_dropout: 0.6
+    embedding_dim: 64
+    supports_edge_weights: false
+    supports_attention_extraction: true
+    
+  graphsage:
+    name: "GraphSAGE"
+    full_name: "Graph Sample and Aggregate"
+    class: "GraphSAGE"
+    default_params:
+      hidden_channels: 64
+      num_layers: 2
+      dropout: 0.5
+      aggregator: "mean"  # "mean", "max", "lstm"
+    embedding_dim: 64
+    supports_edge_weights: false
+    
+  gin:
+    name: "GIN"
+    full_name: "Graph Isomorphism Network"
+    class: "GIN"
+    default_params:
+      hidden_channels: 64
+      num_layers: 2
+      dropout: 0.5
+      train_eps: true
+    embedding_dim: 64
+    supports_edge_weights: false
+    
+  appnp:
+    name: "APPNP"
+    full_name: "Approximate Personalized Propagation of Neural Predictions"
+    class: "APPNP"
+    default_params:
+      hidden_channels: 64
+      num_layers: 2
+      dropout: 0.5
+      alpha: 0.1
+      K: 10  # Propagation steps
+    embedding_dim: 64
+    supports_edge_weights: true
+
+# ============================================================================
+# LLM Models
+# ============================================================================
+llm_models:
+  bert-base-uncased:
+    name: "bert-base-uncased"
+    full_name: "BERT Base Uncased"
+    class: "BERTWrapper"
+    huggingface_id: "bert-base-uncased"
+    embedding_dim: 768
+    max_length: 512
+    pooling: "cls"  # "cls", "mean", "max"
+    params:
+      hidden_size: 768
+      num_layers: 12
+      num_heads: 12
+      vocab_size: 30522
+    
+  bert-large-uncased:
+    name: "bert-large-uncased"
+    full_name: "BERT Large Uncased"
+    class: "BERTWrapper"
+    huggingface_id: "bert-large-uncased"
+    embedding_dim: 1024
+    max_length: 512
+    pooling: "cls"
+    params:
+      hidden_size: 1024
+      num_layers: 24
+      num_heads: 16
+      vocab_size: 30522
+    
+  roberta-base:
+    name: "roberta-base"
+    full_name: "RoBERTa Base"
+    class: "RoBERTaWrapper"
+    huggingface_id: "roberta-base"
+    embedding_dim: 768
+    max_length: 512
+    pooling: "cls"
+    params:
+      hidden_size: 768
+      num_layers: 12
+      num_heads: 12
+      vocab_size: 50265
+    
+  scibert:
+    name: "scibert"
+    full_name: "SciBERT"
+    class: "SciBERTWrapper"
+    huggingface_id: "allenai/scibert_scivocab_uncased"
+    embedding_dim: 768
+    max_length: 512
+    pooling: "cls"
+    params:
+      hidden_size: 768
+      num_layers: 12
+      num_heads: 12
+      vocab_size: 31090
+    domain: "scientific"
+    
+  distilbert:
+    name: "distilbert"
+    full_name: "DistilBERT"
+    class: "BERTWrapper"
+    huggingface_id: "distilbert-base-uncased"
+    embedding_dim: 768
+    max_length: 512
+    pooling: "cls"
+    params:
+      hidden_size: 768
+      num_layers: 6
+      num_heads: 12
+      vocab_size: 30522
+    distilled: true
+    
+  sentence-bert:
+    name: "sentence-bert"
+    full_name: "Sentence-BERT"
+    class: "SentenceBERTWrapper"
+    huggingface_id: "sentence-transformers/all-MiniLM-L6-v2"
+    embedding_dim: 384
+    max_length: 256
+    pooling: "mean"
+    params:
+      hidden_size: 384
+      num_layers: 6
+    optimized_for: "sentence_similarity"
+    
+  llama-2-7b:
+    name: "llama-2-7b"
+    full_name: "LLaMA 2 7B"
+    class: "LLaMAWrapper"
+    huggingface_id: "meta-llama/Llama-2-7b-hf"
+    embedding_dim: 4096
+    max_length: 4096
+    pooling: "last"
+    params:
+      hidden_size: 4096
+      num_layers: 32
+      num_heads: 32
+      vocab_size: 32000
+    optional: true
+    requires_auth: true
+    quantization:
+      enabled: true
+      bits: 8
+    generative: true
+
+# ============================================================================
+# Default Model Selections
+# ============================================================================
+defaults:
+  gnn: "gcn"
+  llm: "sentence-bert"

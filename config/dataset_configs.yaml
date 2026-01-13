@@ -1,0 +1,111 @@
+# Dataset Configurations for GXLLM Benchmark
+
+# ============================================================================
+# Citation Networks
+# ============================================================================
+datasets:
+  cora:
+    name: "CORA"
+    full_name: "Cora Citation Network"
+    type: "citation"
+    pyg_class: "Planetoid"
+    pyg_kwargs:
+      name: "Cora"
+    num_classes: 7
+    num_features: 1433
+    num_nodes: 2708
+    num_edges: 10556
+    class_names:
+      - "Case_Based"
+      - "Genetic_Algorithms"
+      - "Neural_Networks"
+      - "Probabilistic_Methods"
+      - "Reinforcement_Learning"
+      - "Rule_Learning"
+      - "Theory"
+    splits:
+      train: 140
+      val: 500
+      test: 1000
+    text_template: "This is a research paper about {class_name} in machine learning."
+    task: "node_classification"
+    
+  citeseer:
+    name: "CiteSeer"
+    full_name: "CiteSeer Citation Network"
+    type: "citation"
+    pyg_class: "Planetoid"
+    pyg_kwargs:
+      name: "CiteSeer"
+    num_classes: 6
+    num_features: 3703
+    num_nodes: 3327
+    num_edges: 9104
+    class_names:
+      - "Agents"
+      - "AI"
+      - "DB"
+      - "IR"
+      - "ML"
+      - "HCI"
+    splits:
+      train: 120
+      val: 500
+      test: 1000
+    text_template: "This is a research paper in the field of {class_name}."
+    task: "node_classification"
+    
+  pubmed:
+    name: "PubMed"
+    full_name: "PubMed Citation Network"
+    type: "citation"
+    pyg_class: "Planetoid"
+    pyg_kwargs:
+      name: "PubMed"
+    num_classes: 3
+    num_features: 500
+    num_nodes: 19717
+    num_edges: 88648
+    class_names:
+      - "Diabetes_Mellitus_Experimental"
+      - "Diabetes_Mellitus_Type_1"
+      - "Diabetes_Mellitus_Type_2"
+    splits:
+      train: 60
+      val: 500
+      test: 1000
+    text_template: "This is a medical research paper about {class_name}."
+    task: "node_classification"
+
+# ============================================================================
+# Dataset Groups for Benchmarking
+# ============================================================================
+groups:
+  small:
+    - "cora"
+    - "citeseer"
+  medium:
+    - "pubmed"
+  citation:
+    - "cora"
+    - "citeseer"
+    - "pubmed"
+  benchmark_core:
+    - "cora"
+    - "citeseer"
+    - "pubmed"
+  benchmark_full:
+    - "cora"
+    - "citeseer"
+    - "pubmed"
+  all:
+    - "cora"
+    - "citeseer"
+    - "pubmed"
+
+# ============================================================================
+# Default Settings
+# ============================================================================
+defaults:
+  dataset: "cora"
+  group: "citation"

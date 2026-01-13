@@ -1,0 +1,71 @@
+# Main Configuration for GXLLM Explainability Benchmark
+
+project:
+  name: "gxllm_explainability"
+  version: "1.0.0"
+  description: "Benchmarking Explainability in GNN+LLM Systems"
+
+paths:
+  data_dir: "./data"
+  checkpoint_dir: "./experiments/checkpoints"
+  results_dir: "./experiments/results"
+  figures_dir: "./experiments/figures"
+  logs_dir: "./experiments/logs"
+
+# Training hyperparameters
+training:
+  gnn:
+    epochs: 200
+    learning_rate: 0.01
+    weight_decay: 0.0005
+    patience: 20  # Early stopping patience
+    min_delta: 0.001
+    
+  projector:
+    epochs: 100
+    learning_rate: 0.001
+    weight_decay: 0.0001
+    batch_size: 64
+    patience: 15
+    scheduler:
+      type: "cosine"
+      warmup_epochs: 5
+      min_lr: 0.00001
+    loss:
+      beta: 0.5  # Weight for contrastive loss (1-beta for alignment)
+      temperature: 0.07  # For contrastive loss
+
+# Projector configuration
+projector:
+  type: "mlp"  # "mlp" or "attention"
+  hidden_dims: [512, 512]
+  num_soft_tokens: 5
+  dropout: 0.1
+  activation: "gelu"
+
+# Explainer configuration
+explainer:
+  num_hops: 2  # Computation graph hops
+  top_k_nodes: 10  # Max nodes in explanation
+  min_importance: 0.1  # Minimum node importance threshold
+
+# Experiment settings
+experiment:
+  seeds: [0, 1, 2]
+  num_workers: 4
+  device: "cuda"  # "cuda" or "cpu"
+  mixed_precision: true
+
+# Wandb configuration
+wandb:
+  enabled: true
+  project: "gxllm-explainability"
+  entity: null  # Set to your wandb username/team
+  tags: ["benchmark", "explainability", "gnn", "llm"]
+  log_interval: 10
+
+# Logging
+logging:
+  level: "INFO"
+  save_logs: true
+  console_output: true

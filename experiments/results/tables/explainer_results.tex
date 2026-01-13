@@ -1,0 +1,16 @@
+\begin{table}
+\caption{Explainability Metrics by Method}
+\label{tab:explainer_results}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & Fid+ Mean & Fid+ Std & Fid- Mean & Fid- Std & Spars Mean & Spars Std \\
+explainer &  &  &  &  &  &  \\
+\midrule
+attention & 0.852 & 0.118 & 0.131 & 0.133 & 0.313 & 0.306 \\
+gnnexplainer & 0.953 & 0.049 & 0.206 & 0.156 & 0.563 & 0.668 \\
+gxllm & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+pgexplainer & 0.828 & 0.108 & 0.101 & 0.130 & 0.315 & 0.309 \\
+random & 0.800 & 0.111 & 0.106 & 0.144 & 0.315 & 0.309 \\
+\bottomrule
+\end{tabular}
+\end{table}
